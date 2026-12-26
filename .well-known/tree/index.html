@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Tree Guardian</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f5f4e9; color: #23442d; font-family: system-ui, sans-serif; padding: 24px; }
+    main { width: min(100%, 420px); background: white; border: 1px solid #d8e0d1; border-radius: 20px; padding: 32px 24px; text-align: center; }
+    h1 { font-size: 24px; margin: 0 0 12px; } p { line-height: 1.55; color: #4b574c; }
+    a { display: block; padding: 14px; border-radius: 12px; background: #235938; color: white; text-decoration: none; font-weight: 650; }
+    a[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Klang Community Tree Guardian</h1>
+    <p id="message">Checking tree link…</p>
+    <a id="open-app" hidden>Open Tree Guardian</a>
+    <noscript>Enable JavaScript or scan the code using the Tree Guardian app.</noscript>
+  </main>
+  <script>
+    (() => {
+      const link = /^\?id=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(location.search);
+      const message = document.getElementById('message');
+      const button = document.getElementById('open-app');
+      if (!link || location.hash) {
+        message.textContent = 'This tree link is invalid. Please scan a registered tree QR code.';
+        return;
+      }
+      button.href = 'klangtreeguardian://tree/' + link[1].toLowerCase();
+      button.hidden = false;
+      message.textContent = 'Open the installed mobile app to view this tree. If the app is not installed, ask your project team for the Android app.';
+    })();
+  </script>
+</body>
+</html>
